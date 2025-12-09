@@ -16,7 +16,8 @@ def new_user(api):
     name = "TestUser"
 
     response = api.register(email, password, name)
-    token = response.json().get("accessToken")
+    full_token = response.json().get("accessToken")
+    token = full_token.replace("Bearer ", "")
 
     return {
         "email": email,

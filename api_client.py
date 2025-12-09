@@ -31,7 +31,9 @@ class ApiClient:
     @allure.step("Создать заказ")
     def create_order(self, ingredients, token=None):
         url = f"{BASE_URL}/orders/"
-        headers = {"authorization": token} if token else None
+        headers = {}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
         payload = {"ingredients": ingredients}
         return requests.post(url, json=payload, headers=headers)
 
