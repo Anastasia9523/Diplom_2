@@ -4,7 +4,7 @@ import allure
 @allure.feature("Создание заказа")
 class TestOrderCreation:
 
-    @allure.story("Создание заказа с авторизацией")
+    @allure.title("Создание заказа с авторизацией")
     def test_create_order_authorized(self, api, new_user):
         ingredients = api.get_ingredients().json()["data"]
         ids = [ingredients[0]["_id"], ingredients[1]["_id"]]
@@ -17,7 +17,7 @@ class TestOrderCreation:
         assert "order" in body
         assert "number" in body["order"]
 
-    @allure.story("Создание заказа без авторизации")
+    @allure.title("Создание заказа без авторизации")
     def test_create_order_not_auth(self, api):
         ingredients = api.get_ingredients().json()["data"]
         ids = [ingredients[0]["_id"]]
@@ -29,7 +29,7 @@ class TestOrderCreation:
         assert r.json()["success"] is True
 
 
-    @allure.story("Создание заказа с ингредиентами")
+    @allure.title("Создание заказа с ингредиентами")
     def test_create_order_with_ingredients(self, api, new_user):
         ingredients = api.get_ingredients().json()["data"]
         ids = [ingredients[0]["_id"], ingredients[2]["_id"]]
@@ -39,7 +39,7 @@ class TestOrderCreation:
         assert r.status_code == 200
         assert r.json()["success"] is True
 
-    @allure.story("Создание заказа без ингредиентов")
+    @allure.title("Создание заказа без ингредиентов")
     def test_create_order_no_ingredients(self, api, new_user):
         r = api.create_order([], token=new_user["token"])
 
@@ -47,7 +47,7 @@ class TestOrderCreation:
         assert r.json()["success"] is False
         assert r.json()["message"] == "Ingredient ids must be provided"
 
-    @allure.story("Создание заказа с неверным хешем ингредиентов")
+    @allure.title("Создание заказа с неверным хешем ингредиентов")
     def test_create_order_invalid_hash(self, api, new_user):
         r = api.create_order(["BAD_INGREDIENT_HASH"], token=new_user["token"])
 

@@ -5,7 +5,7 @@ from helpers import random_string
 @allure.feature("Регистрация пользователя")
 class TestUserCreation:
 
-    @allure.story("Создание уникального пользователя")
+    @allure.title("Создание уникального пользователя")
     def test_create_unique_user(self, api):
         email = f"{random_string()}@example.com"
         password = "Nastuxa25"
@@ -19,7 +19,7 @@ class TestUserCreation:
         assert "accessToken" in body
         assert "refreshToken" in body
 
-    @allure.story("Создание пользователя, который уже зарегистрирован")
+    @allure.title("Создание пользователя, который уже зарегистрирован")
     def test_create_existing_user(self, api):
         email = f"{random_string()}@example.com"
         password = "Nastuxa25"
@@ -30,7 +30,7 @@ class TestUserCreation:
         assert second.status_code == 403
         assert second.json()["message"] == "User already exists"
 
-    @allure.story("Создание пользователя с пропущенными обязательными полями")
+    @allure.title("Создание пользователя с пропущенными обязательными полями")
     def test_create_user_missing_fields(self, api):
 
         payloads = [

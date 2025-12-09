@@ -4,7 +4,7 @@ import allure
 @allure.feature("Вход пользователя")
 class TestUserLogin:
 
-    @allure.story("Вход под существующим пользователем")
+    @allure.title("Вход под существующим пользователем")
     def test_login_existing_user(self, api, new_user):
         email = new_user["email"]
         password = new_user["password"]
@@ -18,7 +18,7 @@ class TestUserLogin:
         assert "refreshToken" in body
         assert body["user"]["email"].lower() == email.lower()
 
-    @allure.story("Вход с неверным логином и паролем")
+    @allure.title("Вход с неверным логином и паролем")
     def test_login_wrong_data(self, api):
         r = api.login("wrong@mail.com", "badpassword")
 
